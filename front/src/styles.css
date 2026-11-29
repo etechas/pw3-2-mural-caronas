@@ -1,0 +1,83 @@
+/* Cores e estilos globais */
+:root {
+  --fundo: #f5f6f8;
+  --superficie: #ffffff;
+  --borda: #e2e5ea;
+  --texto: #1d2330;
+  --texto-suave: #667085;
+  --primaria: #2457d6;
+  --primaria-escura: #1b44ab;
+  --primaria-fundo: #e8eefc;
+  --verde: #127a3e;
+  --verde-fundo: #def5e6;
+  --vermelho: #c0262d;
+  --vermelho-fundo: #fde4e4;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: var(--fundo);
+  color: var(--texto);
+  line-height: 1.5;
+}
+
+.conteudo { max-width: 1080px; margin: 0 auto; padding-left: 16px; padding-right: 16px; }
+
+select {
+  padding: 8px 10px;
+  border: 1px solid var(--borda);
+  border-radius: 8px;
+  font: inherit;
+  background: var(--superficie);
+  color: var(--texto);
+}
+
+/* Botões */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 7px 12px;
+  border: 1px solid var(--borda);
+  border-radius: 8px;
+  background: var(--superficie);
+  color: var(--texto);
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.btn:hover { background: var(--fundo); }
+.btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+.btn.primario { background: var(--primaria); border-color: var(--primaria); color: #fff; }
+.btn.primario:hover { background: var(--primaria-escura); }
+
+.btn.regra { background: var(--primaria-fundo); border-color: transparent; color: var(--primaria); }
+.btn.regra:hover:not(:disabled) { background: var(--primaria); color: #fff; }
+
+.btn.perigo { color: var(--vermelho); }
+.btn.perigo:hover { background: var(--vermelho-fundo); border-color: var(--vermelho-fundo); }
+
+/* Mensagens de retorno */
+.alerta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  margin-bottom: 16px;
+  font-size: 0.95rem;
+}
+.alerta.sucesso { background: var(--verde-fundo); color: var(--verde); }
+.alerta.erro { background: var(--vermelho-fundo); color: var(--vermelho); }
+.alerta button {
+  background: none; border: none; color: inherit;
+  font-size: 1.3rem; line-height: 1; cursor: pointer;
+}

@@ -1,0 +1,33 @@
+.barra {
+  background: var(--superficie);
+  border-bottom: 1px solid var(--borda);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+.barra .conteudo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 14px;
+  padding-bottom: 14px;
+}
+
+.marca {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: var(--texto);
+}
+.marca .logo {
+  font-size: 1.4rem;
+  width: 40px; height: 40px;
+  display: grid; place-items: center;
+  background: var(--primaria-fundo);
+  border-radius: 10px;
+}
+.marca strong { display: block; font-size: 1.05rem; }
+.marca small { color: var(--texto-suave); font-size: 0.8rem; }
+
+main.conteudo { padding-top: 28px; padding-bottom: 48px; }
