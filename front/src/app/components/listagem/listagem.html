@@ -1,0 +1,74 @@
+<section class="pagina">
+  <div class="topo">
+    <div>
+      <h2>Caronas e caminhadas</h2>
+      <p class="sub">Ofertas de ida para a escola, ordenadas pelo horário de saída.</p>
+    </div>
+
+    <label class="filtro">
+      Mostrar
+      <select [(ngModel)]="filtroStatus" (change)="carregar()">
+        <option value="">Todas</option>
+        <option value="DISPONIVEL">Com vagas</option>
+        <option value="LOTADO">Lotadas</option>
+      </select>
+    </label>
+  </div>
+
+  @if (mensagemSucesso) {
+    <div class="alerta sucesso" role="status">
+      <span>✅ {{ mensagemSucesso }}</span>
+      <button type="button" (click)="mensagemSucesso = ''" aria-label="Fechar">×</button>
+    </div>
+  }
+
+  @if (carregando && caronas.length === 0) {
+    <p class="vazio">Carregando...</p>
+  } @else {
+    <div class="tabela-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Motorista / líder</th>
+            <th>Bairro de origem</th>
+            <th>Saída</th>
+            <th>Vagas</th>
+            <th>Status</th>
+            <th class="acoes-col">Ações</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (carona of caronas; track carona.id) {
+            <tr>
+              <td class="id">{{ carona.id }}</td>
+              <td class="nome">{{ carona.nomeMotoristaOuLider }}</td>
+              <td>{{ carona.bairroOrigem }}</td>
+              <td class="hora">{{ formatarHorario(carona.horarioSaida) }}</td>
+              <td class="vagas">{{ carona.vagasDisponiveis }}</td>
+              <td>
+                <span class="badge" [class.disponivel]="carona.status === 'DISPONIVEL'"
+                      [class.lotado]="carona.status === 'LOTADO'">
+                  {{ carona.status === 'LOTADO' ? 'LOTADO' : 'DISPONÍVEL' }}
+                </span>
+              </td>
+              <td class="acoes">
+                <button type="button" class="btn regra" (click)="reservar(carona)"
+                        [disabled]="carona.status === 'LOTADO'"
+                        [title]="carona.status === 'LOTADO' ? 'Sem vagas' : 'Reservar 1 vaga'">
+                  Reservar vaga
+                </button>
+                <a class="btn" [routerLink]="['/editar', carona.id]">Editar</a>
+                <button type="button" class="btn perigo" (click)="excluir(carona)">Excluir</button>
+              </td>
+            </tr>
+          } @empty {
+            <tr>
+              <td colspan="7" class="vazio">Nenhuma carona encontrada.</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</section>

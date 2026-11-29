@@ -1,0 +1,76 @@
+<section class="pagina">
+  <a routerLink="/" class="voltar">← Voltar para o mural</a>
+
+  <div class="cartao">
+    <h2>{{ edicao ? 'Editar carona #' + id : 'Nova carona' }}</h2>
+    <p class="sub">
+      {{ edicao ? 'Altere os dados e salve.' : 'Ofereça uma carona ou organize uma caminhada até a escola.' }}
+    </p>
+
+    @if (mensagemErro) {
+      <div class="alerta erro" role="alert">
+        <span>❌ {{ mensagemErro }}</span>
+        <button type="button" (click)="mensagemErro = ''" aria-label="Fechar">×</button>
+      </div>
+    }
+
+    <form [formGroup]="form" (ngSubmit)="salvar()" novalidate>
+      <div class="campo">
+        <label for="nome">Motorista ou líder da caminhada *</label>
+        <input id="nome" type="text" formControlName="nomeMotoristaOuLider"
+               placeholder="Ex.: Carlos Souza" [class.com-erro]="invalido('nomeMotoristaOuLider')">
+        @if (invalido('nomeMotoristaOuLider')) {
+          <small class="msg-erro">
+            @if (form.get('nomeMotoristaOuLider')?.hasError('required')) { O nome é obrigatório. }
+            @if (form.get('nomeMotoristaOuLider')?.hasError('maxlength')) { Máximo de 100 caracteres. }
+          </small>
+        }
+      </div>
+
+      <div class="campo">
+        <label for="bairro">Bairro de origem *</label>
+        <input id="bairro" type="text" formControlName="bairroOrigem"
+               placeholder="Ex.: Vila Mariana" [class.com-erro]="invalido('bairroOrigem')">
+        @if (invalido('bairroOrigem')) {
+          <small class="msg-erro">
+            @if (form.get('bairroOrigem')?.hasError('required')) { O bairro é obrigatório. }
+            @if (form.get('bairroOrigem')?.hasError('maxlength')) { Máximo de 100 caracteres. }
+          </small>
+        }
+      </div>
+
+      <div class="linha">
+        <div class="campo">
+          <label for="horario">Horário de saída *</label>
+          <input id="horario" type="time" formControlName="horarioSaida"
+                 [class.com-erro]="invalido('horarioSaida')">
+          @if (invalido('horarioSaida')) {
+            <small class="msg-erro">Informe o horário de saída.</small>
+          }
+        </div>
+
+        <div class="campo">
+          <label for="vagas">Vagas disponíveis *</label>
+          <input id="vagas" type="number" min="0" formControlName="vagasDisponiveis"
+                 [class.com-erro]="invalido('vagasDisponiveis')">
+          @if (invalido('vagasDisponiveis')) {
+            <small class="msg-erro">
+              @if (form.get('vagasDisponiveis')?.hasError('required')) { Informe a quantidade de vagas. }
+              @if (form.get('vagasDisponiveis')?.hasError('min')) { As vagas não podem ser negativas. }
+              @if (form.get('vagasDisponiveis')?.hasError('max')) { Máximo de 50 vagas. }
+            </small>
+          }
+        </div>
+      </div>
+
+      <p class="dica">O status é calculado automaticamente: com 0 vagas a carona fica <strong>LOTADA</strong>.</p>
+
+      <div class="botoes">
+        <a routerLink="/" class="btn">Cancelar</a>
+        <button type="submit" class="btn primario" [disabled]="salvando">
+          {{ salvando ? 'Salvando...' : 'Salvar carona' }}
+        </button>
+      </div>
+    </form>
+  </div>
+</section>
