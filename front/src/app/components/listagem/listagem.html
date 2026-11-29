@@ -15,6 +15,12 @@
     </label>
   </div>
 
+  @if (mensagemSucesso) {
+    <div class="alerta sucesso" role="status">
+      <span>✅ {{ mensagemSucesso }}</span>
+      <button type="button" (click)="mensagemSucesso = ''" aria-label="Fechar">×</button>
+    </div>
+  }
 
   @if (carregando && caronas.length === 0) {
     <p class="vazio">Carregando...</p>
@@ -52,6 +58,7 @@
                         [title]="carona.status === 'LOTADO' ? 'Sem vagas' : 'Reservar 1 vaga'">
                   Reservar vaga
                 </button>
+                <a class="btn" [routerLink]="['/editar', carona.id]">Editar</a>
                 <button type="button" class="btn perigo" (click)="excluir(carona)">Excluir</button>
               </td>
             </tr>

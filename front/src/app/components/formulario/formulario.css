@@ -1,0 +1,41 @@
+.voltar {
+  display: inline-block;
+  margin-bottom: 16px;
+  color: var(--texto-suave);
+  text-decoration: none;
+  font-size: 0.9rem;
+}
+.voltar:hover { color: var(--primaria); }
+
+.cartao {
+  max-width: 560px;
+  background: var(--superficie);
+  border: 1px solid var(--borda);
+  border-radius: 12px;
+  padding: 24px;
+}
+
+h2 { margin: 0 0 4px; font-size: 1.4rem; }
+.sub { margin: 0 0 20px; color: var(--texto-suave); }
+
+.campo { display: flex; flex-direction: column; gap: 6px; margin-bottom: 16px; flex: 1; }
+.linha { display: flex; gap: 16px; flex-wrap: wrap; }
+
+label { font-size: 0.85rem; font-weight: 600; }
+
+input {
+  padding: 10px 12px;
+  border: 1px solid var(--borda);
+  border-radius: 8px;
+  font: inherit;
+  background: var(--superficie);
+  color: var(--texto);
+}
+input:focus { outline: 2px solid var(--primaria); outline-offset: -1px; border-color: transparent; }
+input.com-erro { border-color: var(--vermelho); }
+
+.msg-erro { color: var(--vermelho); font-size: 0.8rem; }
+
+.dica { font-size: 0.85rem; color: var(--texto-suave); margin: 4px 0 20px; }
+
+.botoes { display: flex; justify-content: flex-end; gap: 8px; }
